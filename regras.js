@@ -54,7 +54,7 @@ const Regras = (() => {
       if (!e.mesa.includes(levou)) throw Error('Escolha a carta que vai para a sua mão.');
       mao.push(levou);
     }
-    e.maos[eu] = mao; e.mesa = cs.slice(); e.dono = eu; e.passes = 0;
+    e.maos[eu] = mao; e.mesa = cs.slice().sort((a, b) => num(b) - num(a)); e.dono = eu; e.passes = 0;
     e.aviso = {tipo: 'jogou', quem: eu, n: cs.length, levou};
     if (mao.length) { e.vez = proximo(e); return e; }
     e.ganhos = {};
