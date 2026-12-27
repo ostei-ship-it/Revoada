@@ -21,7 +21,7 @@ input{background:var(--claro);color:#102a35;width:100%}label{display:grid;gap:5p
 .codigo{font-size:46px;font-weight:800;letter-spacing:7px;text-align:center;color:var(--sol);line-height:1.1}
 #rede{background:#a72c2c;text-align:center;border-radius:10px;padding:6px;font-size:15px}
 .gente{display:flex;gap:7px}.gente div{flex:1;background:#0003;border-radius:12px;padding:6px 4px;text-align:center;font-size:14px;line-height:1.3;border:2px solid transparent}
-.gente b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.gente .vez{border-color:var(--sol);background:#ffc53d2e}
+.gente.muitos{flex-wrap:wrap}.gente.muitos div{flex:1 1 30%}.gente b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.gente .vez{border-color:var(--sol);background:#ffc53d2e}
 #mesa{flex:1;min-height:200px;background:#0003;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center}
 .cartas{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.cartas .carta{width:62px}
 .mao{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding-top:10px}
@@ -206,11 +206,11 @@ function aviso() {
 }
 function jogo() {
   const minha = est.vez === eu, i = est.ordem.findIndex(j => j.id === eu), n = est.mesa.length;
-  const outros = est.ordem.slice(i + 1).concat(est.ordem.slice(0, i));
+  const todos = est.ordem.slice(i).concat(est.ordem.slice(0, i)); // eu primeiro, depois a ordem da vez
   const mao = est.maos[eu].slice().sort((a, b) => ordena === 'cor' ? a - b : R.num(a) - R.num(b) || a - b);
   const m = marcadas.length ? R.erro(est, marcadas) : '';
   const dica = !minha ? `Vez de ${esc(quem(est.vez))}` : !marcadas.length ? (n ? `Sua vez: ${n} ou ${n + 1} cartas, acima de ${R.valor(est.mesa)}` : 'Sua vez: abra com uma carta') : m || `Vale ${R.valor(marcadas)}. Pode jogar!`;
-  app.innerHTML = `${topo()}<div class="gente">${outros.map(j => `<div class="${j.id === est.vez ? 'vez' : ''}"><b>${esc(j.nome)}</b>${est.maos[j.id].length} cartas<br>${est.pontos[j.id]} pts</div>`).join('')}</div>
+  app.innerHTML = `${topo()}<div class="gente${todos.length > 4 ? ' muitos' : ''}">${todos.map(j => `<div class="${j.id === est.vez ? 'vez' : ''}"><b>${j.id === eu ? 'Você' : esc(j.nome)}</b>${est.maos[j.id].length} ${est.maos[j.id].length === 1 ? 'carta' : 'cartas'}<br>${est.pontos[j.id]} pts</div>`).join('')}</div>
   <div id="mesa"><p class="suave">${aviso()}</p>${n ? `<div class="cartas">${est.mesa.map(c => carta(c)).join('')}</div><p>Vale <b style="font-size:26px">${R.valor(est.mesa)}</b>, de ${est.dono === eu ? 'você' : esc(quem(est.dono))}</p>` : '<p>Mesa vazia</p>'}
   ${!solo && !minha && Date.now() - chegou > 60000 ? `<button data-a="ausente">${esc(quem(est.vez))} sumiu? Jogar por ele(a)</button>` : ''}</div>
   <p id="dica" role="status" style="color:${minha ? 'var(--sol)' : 'inherit'}">${dica}</p>
