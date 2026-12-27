@@ -6,7 +6,7 @@ Jogo de cartas para 2 a 6 pessoas, cada uma no seu celular, sem cadastro.
 
 1. Uma pessoa escreve o nome, toca em **Criar sala** e envia o convite.
 2. As outras abrem o link, escrevem o nome e entram.
-3. Quando todos estiverem na lista, alguém toca em **Começar**.
+3. Quando todos estiverem na lista, quem criou a sala toca em **Começar**.
 
 Também dá para treinar com robôs.
 
